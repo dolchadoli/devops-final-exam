@@ -1,0 +1,16 @@
+[Unit]
+Description=myapp Node.js service (CS406 final exam)
+After=network.target
+
+[Service]
+Type=simple
+User=laborant
+WorkingDirectory=/opt/myapp
+ExecStart=/usr/bin/node /opt/myapp/index.js
+Environment=NODE_ENV=production
+KillSignal=SIGINT
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
